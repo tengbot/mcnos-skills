@@ -1,0 +1,17 @@
+schema_version: "1"
+skill_id: "mcnos-create-skill"
+version: "1.0.0"
+handler: "codex.skill.create"
+input_schema: "https://schemas.mcnos.dev/v1/skill-definition.schema.json"
+output_schema: "https://schemas.mcnos.dev/v1/mcnos-skill-manifest.schema.json"
+permissions:
+  - "skill:write"
+execution:
+  hosts:
+    - "codex"
+  cost_class: "low"
+  max_runtime_seconds: 120
+  retries: 0
+approvals: []
+visibility: "public"
+release_channel: "stable"

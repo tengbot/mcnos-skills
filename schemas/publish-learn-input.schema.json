@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mcnos.dev/v1/publish-learn-input.schema.json",
+  "title": "PublishAndLearnInput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "campaign_id", "action", "risk_classification"],
+  "properties": {
+    "workspace_id": { "type": "string" },
+    "campaign_id": { "type": "string" },
+    "action": { "enum": ["draft", "schedule", "publish", "review", "accept_learning"] },
+    "final_content_approval_id": { "type": "string" },
+    "learning_approval_id": { "type": ["string", "null"] },
+    "risk_classification": { "enum": ["standard", "high_risk_draft_only", "prohibited"] },
+    "packages": { "type": "array", "items": { "$ref": "channel-content-package.schema.json" } },
+    "scheduled_for": { "type": ["string", "null"], "format": "date-time" },
+    "subject_version": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "idempotency_key": { "type": ["string", "null"], "maxLength": 128 },
+    "review_window_days": { "enum": [7, 14] },
+    "performance_snapshots": { "type": "array", "items": { "type": "object" } },
+    "learning_candidates": { "type": "array", "items": { "type": "object", "required": ["candidate_id", "revision", "statement", "confidence", "evidence_ids"] } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "action": { "enum": ["draft", "schedule", "publish"] } } },
+      "then": { "required": ["final_content_approval_id", "packages", "subject_version"] }
+    },
+    {
+      "if": { "properties": { "action": { "const": "schedule" } } },
+      "then": { "required": ["scheduled_for"] }
+    },
+    {
+      "if": { "properties": { "action": { "const": "review" } } },
+      "then": { "required": ["review_window_days", "performance_snapshots"] }
+    },
+    {
+      "if": { "properties": { "action": { "const": "accept_learning" } } },
+      "then": { "required": ["learning_approval_id", "learning_candidates"] }
+    }
+  ]
+}

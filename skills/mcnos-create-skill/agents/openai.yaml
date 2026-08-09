@@ -1,0 +1,4 @@
+interface:
+  display_name: "MCNOS Skill Creator"
+  short_description: "Create governed MCNOS marketing skills safely"
+  default_prompt: "Use $mcnos-create-skill to scaffold and validate a governed MCNOS skill."

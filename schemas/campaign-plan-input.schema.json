@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mcnos.dev/v1/campaign-plan-input.schema.json",
+  "title": "CampaignPlanInput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "brand_id", "goal", "offer", "audience", "market", "locale", "sources"],
+  "properties": {
+    "workspace_id": { "type": "string", "minLength": 1 },
+    "brand_id": { "type": "string", "minLength": 1 },
+    "brand_name": { "type": ["string", "null"] },
+    "goal": { "type": "string", "minLength": 1 },
+    "offer": { "type": "string", "minLength": 1 },
+    "audience": { "type": "string", "minLength": 1 },
+    "market": { "type": "string", "default": "US" },
+    "locale": { "type": "string", "default": "en-US" },
+    "brand_url": { "type": ["string", "null"], "format": "uri" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_type", "uri", "authorized"],
+        "properties": {
+          "source_type": { "enum": ["authorized_input", "public_web"] },
+          "uri": { "type": "string" },
+          "authorized": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

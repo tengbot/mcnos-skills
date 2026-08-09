@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mcnos.dev/v1/campaign-plan-output.schema.json",
+  "title": "CampaignPlanOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["brand_profile", "campaign_brief", "creative_directions", "missing_inputs", "risk_classification", "evidence", "next_gate"],
+  "properties": {
+    "brand_profile": { "type": "object" },
+    "campaign_brief": { "type": "object" },
+    "creative_directions": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "object", "required": ["direction_id", "name", "audience_tension", "promise", "hook_family", "visual_system", "channel_role"] } },
+    "missing_inputs": { "type": "array", "items": { "type": "string" } },
+    "risk_classification": { "enum": ["standard", "high_risk_draft_only", "prohibited"] },
+    "evidence": { "type": "array", "items": { "type": "object" } },
+    "next_gate": { "const": "campaign_direction" }
+  }
+}

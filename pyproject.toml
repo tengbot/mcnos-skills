@@ -1,0 +1,14 @@
+[project]
+name = "mcnos-skills"
+version = "1.0.0"
+description = "Open standards and deterministic tooling for governed AI marketing skills"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+
+[project.urls]
+Homepage = "https://mcnos.com"
+Repository = "https://github.com/tengbot/mcnos-skills"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mcnos.dev/v1/skill-definition.schema.json",
+  "title": "SkillDefinition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["skill_id", "description", "handler", "permissions", "approvals", "visibility", "hosts"],
+  "properties": {
+    "skill_id": { "type": "string", "pattern": "^mcnos-[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 64 },
+    "description": { "type": "string", "minLength": 1, "maxLength": 1024 },
+    "handler": { "type": "string", "pattern": "^[a-z][a-z0-9.-]+$" },
+    "permissions": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "approvals": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "visibility": { "enum": ["public", "private", "official"] },
+    "hosts": { "type": "array", "items": { "enum": ["codex", "mcnos-saas"] }, "uniqueItems": true }
+  }
+}

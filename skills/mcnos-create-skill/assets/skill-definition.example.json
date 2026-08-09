@@ -1,0 +1,9 @@
+{
+  "skill_id": "mcnos-example-workflow",
+  "description": "Execute one governed MCNOS business workflow.",
+  "handler": "example.workflow",
+  "permissions": ["artifact:write"],
+  "approvals": [],
+  "visibility": "official",
+  "hosts": ["codex", "mcnos-saas"]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mcnos.dev/v1/channel-content-package.schema.json",
+  "title": "ChannelContentPackage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["package_id", "channel", "content_kind", "locale", "market", "hook", "script", "caption", "cta", "asset_map", "utm", "evidence_ids", "publish_settings"],
+  "properties": {
+    "package_id": { "type": "string" },
+    "channel": { "enum": ["tiktok", "youtube", "instagram", "x", "facebook"] },
+    "content_kind": { "enum": ["tiktok_video", "instagram_reel", "instagram_carousel", "youtube_video", "youtube_short", "x_post", "x_thread", "facebook_post", "facebook_reel"] },
+    "locale": { "type": "string", "default": "en-US" },
+    "market": { "type": "string", "default": "US" },
+    "hook": { "type": "string", "minLength": 1 },
+    "script": { "type": "string", "minLength": 1 },
+    "caption": { "type": "string" },
+    "cta": { "type": "string" },
+    "asset_map": { "type": "array", "items": { "type": "object" } },
+    "utm": { "type": "object" },
+    "evidence_ids": { "type": "array", "items": { "type": "string" } },
+    "publish_settings": { "type": "object" }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mcnos.dev/v1/mcnos-skill-manifest.schema.json",
+  "title": "MCNOS Skill Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill_id",
+    "version",
+    "handler",
+    "input_schema",
+    "output_schema",
+    "permissions",
+    "execution",
+    "approvals",
+    "visibility",
+    "release_channel"
+  ],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "skill_id": { "type": "string", "pattern": "^mcnos-[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 64 },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$" },
+    "handler": { "type": "string", "pattern": "^[a-z][a-z0-9.-]+$" },
+    "input_schema": { "type": "string", "minLength": 1 },
+    "output_schema": { "type": "string", "minLength": 1 },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*$" }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hosts", "cost_class", "max_runtime_seconds", "retries"],
+      "properties": {
+        "hosts": { "type": "array", "uniqueItems": true, "items": { "enum": ["codex", "mcnos-saas"] } },
+        "cost_class": { "enum": ["low", "medium", "high"] },
+        "max_runtime_seconds": { "type": "integer", "minimum": 1, "maximum": 3600 },
+        "retries": { "type": "integer", "minimum": 0, "maximum": 5 }
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["campaign_direction", "final_channel_content", "learning_writeback"] }
+    },
+    "visibility": { "enum": ["public", "private", "official"] },
+    "release_channel": { "enum": ["stable", "beta", "internal"] }
+  }
+}

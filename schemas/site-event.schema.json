@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mcnos.dev/v1/site-event.schema.json",
+  "title": "SiteEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "workspace_id", "brand_id", "campaign_id", "event_name", "occurred_at", "source"],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "workspace_id": { "type": "string" },
+    "brand_id": { "type": "string" },
+    "campaign_id": { "type": "string" },
+    "content_variant_id": { "type": ["string", "null"] },
+    "event_name": { "enum": ["landing_view", "signup", "checkout_start", "purchase"] },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "source": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "anonymous_id": { "type": ["string", "null"], "maxLength": 128 },
+    "external_user_ref": { "type": ["string", "null"], "maxLength": 128 },
+    "utm_source": { "type": ["string", "null"], "maxLength": 128 },
+    "utm_medium": { "type": ["string", "null"], "maxLength": 128 },
+    "utm_campaign": { "type": ["string", "null"], "maxLength": 128 },
+    "value_minor": { "type": ["integer", "null"], "minimum": 0 },
+    "currency": { "type": ["string", "null"], "pattern": "^[A-Z]{3}$" },
+    "metadata": { "type": "object", "maxProperties": 20 }
+  }
+}

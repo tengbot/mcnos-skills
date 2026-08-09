@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mcnos.dev/v1/skill-run.schema.json",
+  "title": "SkillRunEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "workspace_id", "skill_id", "skill_version", "execution_status", "result_status", "input", "artifacts", "evidence", "created_at", "updated_at"],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "workspace_id": { "type": "string", "minLength": 1 },
+    "campaign_id": { "type": ["string", "null"] },
+    "skill_id": { "type": "string", "pattern": "^mcnos-" },
+    "skill_version": { "type": "string" },
+    "execution_status": { "enum": ["queued", "running", "waiting_input", "waiting_approval", "succeeded", "failed", "cancelled"] },
+    "result_status": { "enum": ["complete", "partial", "insufficient", "blocked", "stale"] },
+    "input": { "type": "object" },
+    "output": { "type": ["object", "null"] },
+    "artifacts": { "type": "array", "items": { "$ref": "#/$defs/artifact" } },
+    "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+    "error": { "type": ["object", "null"] },
+    "cost_micros": { "type": "integer", "minimum": 0 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "required": ["artifact_id", "kind", "uri", "sha256"],
+      "properties": {
+        "artifact_id": { "type": "string" },
+        "kind": { "type": "string" },
+        "uri": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["evidence_id", "source_type", "source_uri", "captured_at"],
+      "properties": {
+        "evidence_id": { "type": "string" },
+        "source_type": { "enum": ["authorized_input", "public_web", "platform_metric", "site_event"] },
+        "source_uri": { "type": "string" },
+        "captured_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

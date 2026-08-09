@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mcnos.dev/v1/campaign-production-output.schema.json",
+  "title": "CampaignProductionOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["hero_pack", "production_brief", "asset_gaps", "risk_classification", "evidence_ids", "next_gate"],
+  "properties": {
+    "hero_pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tiktok_video", "instagram_reel", "instagram_carousel"],
+      "properties": {
+        "tiktok_video": { "anyOf": [{ "$ref": "channel-content-package.schema.json" }, { "type": "null" }] },
+        "instagram_reel": { "anyOf": [{ "$ref": "channel-content-package.schema.json" }, { "type": "null" }] },
+        "instagram_carousel": { "anyOf": [{ "$ref": "channel-content-package.schema.json" }, { "type": "null" }] }
+      }
+    },
+    "production_brief": { "type": ["object", "null"] },
+    "asset_gaps": { "type": "array", "items": { "type": "string" } },
+    "risk_classification": { "enum": ["standard", "high_risk_draft_only", "prohibited"] },
+    "evidence_ids": { "type": "array", "items": { "type": "string" } },
+    "next_gate": { "const": "final_channel_content" }
+  }
+}

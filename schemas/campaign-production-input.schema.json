@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mcnos.dev/v1/campaign-production-input.schema.json",
+  "title": "CampaignProductionInput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "campaign_id", "selected_direction_id", "direction_approval_id", "market", "locale", "assets"],
+  "properties": {
+    "workspace_id": { "type": "string" },
+    "campaign_id": { "type": "string" },
+    "selected_direction_id": { "type": "string" },
+    "direction_approval_id": { "type": "string" },
+    "market": { "type": "string", "default": "US" },
+    "locale": { "type": "string", "default": "en-US" },
+    "assets": { "type": "array", "items": { "type": "object", "required": ["asset_id", "uri", "media_type", "authorized"] } }
+  }
+}

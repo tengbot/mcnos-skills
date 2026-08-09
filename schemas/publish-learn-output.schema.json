@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mcnos.dev/v1/publish-learn-output.schema.json",
+  "title": "PublishAndLearnOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["receipts", "review_schedule", "performance_snapshots", "learning_candidates", "writebacks"],
+  "properties": {
+    "receipts": { "type": "array", "items": { "type": "object", "required": ["job_id", "status", "idempotency_key", "attempts"] } },
+    "review_schedule": { "type": "array", "items": { "type": "object", "required": ["window_days", "due_at"] } },
+    "performance_snapshots": { "type": "array", "items": { "type": "object" } },
+    "learning_candidates": { "type": "array", "items": { "type": "object", "required": ["candidate_id", "statement", "confidence", "evidence_ids", "status"] } },
+    "writebacks": { "type": "array", "items": { "type": "object", "required": ["candidate_id", "approval_id", "written_at"] } }
+  }
+}
